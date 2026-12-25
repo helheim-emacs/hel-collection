@@ -85,7 +85,8 @@
     (outline-back-to-heading invisible-ok)
     (cl-decf count)
     (unless (zerop count)
-      (outline-up-heading count invisible-ok))))
+      (outline-up-heading count invisible-ok)))
+  (hel-reveal-point-when-on-top))
 
 (put 'hel-collection-outline-up-heading 'repeat-map 'outline-navigation-repeat-map)
 
@@ -118,11 +119,11 @@
       (forward-line 0)
     ;; else go back to previous heading
     (outline-previous-visible-heading 1))
-  (hel-set-region (point)
-                  (progn (outline-end-of-subtree)
-                         (unless (eobp) (forward-char))
-                         (point))
-                  -1)
+  (hel-select (cons (point) (progn
+                              (outline-end-of-subtree)
+                              (unless (eobp) (forward-char))
+                              (point)))
+              -1)
   (hel-reveal-point-when-on-top))
 
 ;;; .

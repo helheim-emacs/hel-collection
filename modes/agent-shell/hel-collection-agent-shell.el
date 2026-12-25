@@ -32,18 +32,6 @@
 (declare-function agent-shell--dot-subdir                "agent-shell")
 (declare-function agent-shell--save-clipboard-image      "agent-shell")
 
-;;; Config
-
-(add-hook 'agent-shell-viewport-edit-mode-hook
-          (defun hel-agent-shell-viewport-edit-mode-h ()
-            (setf (alist-get ?` hel-surround-alist)
-                  '(:insert (lambda ()
-                              ;; If selection is linewise enclose it in tripple
-                              ;; backticks, otherwise -- in sinlge one.
-                              (if (hel-linewise-selection-p)
-                                  '("```\n" . "\n```")
-                                '("`" . "`")))))))
-
 ;;; Keybindings
 
 (hel-collection-setup agent-shell
@@ -87,6 +75,7 @@
 
     (:keymap agent-shell-viewport-edit-mode-map
       (:bind :state normal
+        "m s `" 'hel-agent-shell-surround-with-backticks
         "[ [" 'agent-shell-viewport-compose-peek-last
         "C-k" 'agent-shell-viewport-previous-history
         "C-j" 'agent-shell-viewport-next-history
@@ -134,6 +123,17 @@
   "?"     '("help menu" . agent-shell-viewport-compose-help-menu))
 
 ;;; Commands
+
+(hel-define-command hel-agent-shell-surround-with-backticks ()
+  "Surround the selection with backticks for inline code.
+If the selection covers whole lines, use triple backticks on separate
+lines to make a fenced code block."
+  :multiple-cursors t
+  :repeat edit
+  (interactive "*")
+  (if (hel-line-selection-p)
+      (hel-surround "```" "```" t)
+    (hel-surround "`" "`")))
 
 ;; C-j or ]] or zj
 (defun hel-agent-shell-next-item ()

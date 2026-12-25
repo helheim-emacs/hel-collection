@@ -2,17 +2,17 @@
 
 Synchronizes [[https://codeberg.org/akib/emacs-eat][Eat]] interaction modes with Hel states:
 
-| Eat mode             | Hel state | Purpose                                     |
-|----------------------+-----------+---------------------------------------------|
-| ~eat-semi-char-mode~ | Insert    | Live shell input (~<escape>~ enters Normal) |
+| Eat mode           | Hel state | Purpose                                     |
+|--------------------+-----------+---------------------------------------------|
+| ~eat-semi-char-mode~ | Insert    | Live shell input (~<escape>~ enters Normal)   |
 | ~eat-emacs-mode~     | Normal    | Read-only scrollback navigation and yanking |
-| ~eat-char-mode~      | Emacs     | Raw TUI input (passes ~<escape>~ through)   |
+| ~eat-char-mode~      | Emacs     | Raw TUI input (passes ~<escape>~ through)     |
 | ~eat-line-mode~      | Unchanged | Modal editing on the input line             |
 
 ** Normal-state bindings
 
-| Key                | Command                     |
-|--------------------+-----------------------------|
-| =[ [=              | ~eat-previous-shell-prompt~ |
-| =] ]=              | ~eat-next-shell-prompt~     |
+| Key        | Command                   |
+|------------+---------------------------|
+| =[ [=        | ~eat-previous-shell-prompt~ |
+| =] ]=        | ~eat-next-shell-prompt~     |
 | =i=, =a=, =I=, =A= | ~hel-collection-eat-insert~ |

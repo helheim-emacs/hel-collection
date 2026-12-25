@@ -29,14 +29,12 @@
         ;; Rebind "}" / "{" and "]p" / "[p" keys
         "<remap> <hel-forward-paragraph>"       'vertico-next-group
         "<remap> <hel-backward-paragraph>"      'vertico-previous-group
-        "<remap> <hel-forward-paragraph-end>"   'vertico-next-group
-        "<remap> <hel-backward-paragraph-end>"  'vertico-previous-group
 
         ;; Rebind "C-f" / "C-b" and "C-d" / "C-u" scrolling keys
-        "<remap> <hel-smooth-scroll-down>"      'vertico-scroll-up
-        "<remap> <hel-smooth-scroll-up>"        'vertico-scroll-down
-        "<remap> <hel-smooth-scroll-page-down>" 'vertico-scroll-up
-        "<remap> <hel-smooth-scroll-page-up>"   'vertico-scroll-down))))
+        "<remap> <hel-scroll-down>"      'vertico-scroll-up
+        "<remap> <hel-scroll-up>"        'vertico-scroll-down
+        "<remap> <hel-scroll-page-down>" 'vertico-scroll-up
+        "<remap> <hel-scroll-page-up>"   'vertico-scroll-down))))
 
 (provide 'hel-collection-vertico)
 ;;; hel-collection-vertico.el ends here

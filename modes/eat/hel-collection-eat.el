@@ -55,8 +55,9 @@
 
 ;;; Commands
 
-(defun hel-collection-eat-insert ()
+(hel-define-command hel-collection-eat-insert ()
   "Return to `eat-semi-char-mode' and Hel insert state."
+  :multiple-cursors nil
   (declare (modes eat-mode))
   (interactive)
   (when (and eat-terminal
